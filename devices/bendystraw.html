@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rainbow Circuit | Bendy Straw</title>
+    <meta name="description" content="Bendy Straw is a Max for Live device that slews MPE pitch bend data in and out of chord progressions.">
+    <link rel="icon" href="../images/brand/logo_32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=7">
+</head>
+<body class="device">
+    <header class="hero-nav">
+        <rc-menu home is-dark hide-text size="40"></rc-menu>
+    </header>
+    <!-- TODO: placeholder hero images borrowed from Hopscotch -->
+    <picture class="hero-picture">
+        <source media="(max-width: 600px)" srcset="../images/webp/hopscotch/hopscotch_1080x1350.webp">
+        <img src="../images/webp/hopscotch/hopscotch_1440x800.webp" class="hero" alt="Bendy Straw">
+    </picture>
+
+    <section class="page">
+        <!-- TODO: add video
+        <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Bendy Straw video" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        -->
+
+        <p>
+            Bendy Straw is a Max for Live device that slews MPE pitch bend data in and out of chord progressions. <br><br>
+
+            It is the sliding of lines that make up the intactness of harmony, and the wiggling of an imperfect unison. Bendy Straw
+            is many musical gestures packed into one.
+        </p>
+
+        <h2>We Have Deep Note At Home</h2>
+        <p>
+            The core of Bendy Straw is a per-note portamento generator that creates curved MPE pitch bend data. <br><br>
+
+            When a single note is first played, Bendy Straw generates multiple streams of pitch bend data across the 15 MPE
+            channels. The following note-on messages, whether a note or a chord, set the destination of the pitch bend — allowing
+            notes to glide into the next. <br><br>
+
+            With scale awareness enabled, the glides are now quantized passing tones for an almost-fugue texture.
+        </p>
+
+        <h2>Unison Swarm</h2>
+        <p>
+            The modulation section allows simple vibratos over a note or across a chord. Simple vibratos can stray away between
+            voices to find a unison-detuning-like quality.
+        </p>
+
+        <!-- TODO: confirm requirements -->
+        <p class="requirements">
+            Minimum Requirements:<br>
+            Ableton Live 11 &amp; 12 Suite or Standard with Max for Live installed.
+        </p>
+
+        <!-- TODO: real manual + checkout links -->
+        <div class="button-row">
+            <rc-button label="Manual" icon="manual" href="/"></rc-button>
+            <rc-button label="Buy" icon="buy" price="$10" href="/"></rc-button>
+        </div>
+
+        <footer>
+            <p>&copy;2026 Rainbow Circuit</p>
+            <div class="links">
+                <a href="https://www.instagram.com/rainbow.circuit/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://www.youtube.com/@rainbowcircuit" target="_blank" rel="noopener">YouTube</a>
+                <a href="mailto:hey@rainbowcircuit.co">Email</a>
+            </div>
+        </footer>
+    </section>
+
+    <script type="module" src="../shared/navigation.js"></script>
+    <script type="module" src="../shared/button.js"></script>
+</body>
+</html>
