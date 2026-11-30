@@ -84,36 +84,23 @@
         right: { x: CX + RX, y: CY }
       };
 
-      const NUM_VOICES = 8;
-      const RANGE_ST = 24;
+      const NUM_STRAWS = 8;
       const CHORD_INTERVAL = 240;
       const BUFFER_SIZE = 248;
       const BG = '#EFEFEF';
       const OUTLINE = '#000000';
 
-      const values  = Array.from({ length: NUM_VOICES }, () => new Float32Array(BUFFER_SIZE));
-      const current = new Float32Array(NUM_VOICES);
-      const target  = new Float32Array(NUM_VOICES);
+      const values  = Array.from({ length: NUM_STRAWS }, () => new Float32Array(BUFFER_SIZE));
+      const current = new Float32Array(NUM_STRAWS);
+      const target  = new Float32Array(NUM_STRAWS);
       let writeIndex = 0;
       let frameCount = 0;
       let slew = 0.02;
 
-
-      const lerp = (a, b, t) => a + (b - a) * t;
-
-      function step() {
-        if (++frameCount >= CHORD_INTERVAL) canvas.click();
-
-        writeIndex = (writeIndex + 1) % BUFFER_SIZE;
-        for (let i = 0; i < NUM_VOICES; i++) {
-          current[i] += (target[i] - current[i]) * slew;
-          values[i][writeIndex] = current[i];
-        }
-      }
-
       function drawStraw(index) {
+        const lerp = (a, b, t) => a + (b - a) * t;
         const c = COORD;
-        const n = NUM_VOICES > 1 ? index / (NUM_VOICES - 1) : 0.5;
+        const n = index / (NUM_STRAWS - 1);
         const sx = lerp(c.top.x, c.left.x, n),  sy = lerp(c.top.y, c.left.y, n);
         const ex = lerp(c.right.x, c.bot.x, n), ey = lerp(c.right.y, c.bot.y, n);
 
@@ -121,10 +108,10 @@
         let capX = 0, capY = 0;
 
         for (let f = 0; f < BUFFER_SIZE; f++) {
-          const st = values[index][(f + writeIndex + 1) % BUFFER_SIZE];
+          const v = values[index][(f + writeIndex + 1) % BUFFER_SIZE];
           const t = f / (BUFFER_SIZE - 1);
           const x = lerp(sx, ex, t);
-          const y = lerp(sy, ey, t) - (st / RANGE_ST) * (RY / 2);
+          const y = lerp(sy, ey, t) - v * (RY / 2);
           if (f === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           capX = x; capY = y;
         }
@@ -162,18 +149,25 @@
         ctx.fillStyle = BG;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        for (let i = 0; i < NUM_VOICES; i++) drawStraw(i);
+        for (let i = 0; i < NUM_STRAWS; i++) drawStraw(i);
       }
 
-      function frame() {
-        step();
+      const tick = () => {
+        if (++frameCount >= CHORD_INTERVAL) canvas.click();
+
+        writeIndex = (writeIndex + 1) % BUFFER_SIZE;
+        for (let i = 0; i < NUM_STRAWS; i++) {
+          current[i] += (target[i] - current[i]) * slew;
+          values[i][writeIndex] = current[i];
+        }
+
         draw();
-        requestAnimationFrame(frame);
-      }
+        requestAnimationFrame(tick);
+      };
 
       canvas.addEventListener('click', () => {
-        for (let i = 0; i < NUM_VOICES; i++) {
-          target[i] = Math.floor(Math.random() * (2 * RANGE_ST + 1)) - RANGE_ST;
+        for (let i = 0; i < NUM_STRAWS; i++) {
+          target[i] = Math.random() * 2 - 1;
         }
         frameCount = 0;
         slew = Math.random() * 0.1;
@@ -182,7 +176,7 @@
 
       resize();
       canvas.click();
-      requestAnimationFrame(frame);
+      tick()
     })();
     </script>
 </body>
