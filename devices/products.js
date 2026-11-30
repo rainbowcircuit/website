@@ -5,8 +5,8 @@ const link = (path) => /^https?:/.test(path) ? path : new URL(`../${path}`, impo
 export const products = [
     {
         name: "Bendy Straw",
-        price: "$15 USD",
-        tagline: "Slews MPE pitch bend in and out of chord progressions",
+        price: "$10 USD",
+        tagline: "MPE pitch bend in and out of notes, imagined by Daedelus",
         type: "MIDI Effect",
         formats: "M4L",
         image: "images/webp/bendystraw/bendystraw_horizontal.webp",
