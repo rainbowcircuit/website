@@ -37,7 +37,7 @@
             channels. The following note-on messages, whether a note or a chord, set the destination of the pitch bend — allowing
             notes to glide into the next. <br><br>
 
-            With scale awareness enabled, the glides are now quantized passing tones for an almost-fugue texture.
+            With scale awareness enabled, the glides are now quantized passing tones for an almost-fugue texture.<br><br>
         </p>
         <canvas id="graphics" class="rounded" width="750" height="325" style="display: block; width: 100%; max-width: 750px; aspect-ratio: 750 / 325;"></canvas>
         <h2>Unison Swarm</h2>
@@ -87,11 +87,8 @@
       const NUM_VOICES = 8;
       const RANGE_ST = 24;
       const CHORD_INTERVAL = 240;
-
       const BUFFER_SIZE = 248;
-
       const BG = '#EFEFEF';
-      const FILL = '#EFEFEF';
       const OUTLINE = '#000000';
 
       const values  = Array.from({ length: NUM_VOICES }, () => new Float32Array(BUFFER_SIZE));
@@ -141,7 +138,7 @@
         ctx.stroke();
 
         ctx.lineWidth = 2 * r;
-        ctx.strokeStyle = FILL;
+        ctx.strokeStyle = BG;
         ctx.stroke();
 
         ctx.beginPath();
